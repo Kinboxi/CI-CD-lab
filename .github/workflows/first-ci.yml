@@ -1,0 +1,20 @@
+name: First Ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  hello:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: First
+        shell: bash
+        run: echo One
+      - name: Second
+        shell: bash
+        run: |
+          echo "Status: ready"
+          echo Done
