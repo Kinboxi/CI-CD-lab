@@ -1,0 +1,38 @@
+name: graph
+on:
+  pull_request: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check_notes:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: check_notes
+        uses: actions/checkout@v6.0.2
+        with: { persist-credentials: false }
+      - run: test -s notes.txt
+  check_readme:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: check_readme
+        uses: actions/checkout@v6.0.2
+        with: { persist-credentials: false }
+      - run: test -s README.md
+  package:
+    runs-on: ubuntu-24.04
+    needs: [check_notes, check_readme]
+    steps:
+      - run: echo "Packaging ready"
+  summary:
+    runs-on: ubuntu-24.04
+    needs: [check_notes, check_readme]
+    if: always()
+    env: 
+      NOTES: ${{needs.check_notes.result}}
+      README: ${{needs.check_readme.result}}
+    steps:
+      - name: print result
+        run: |
+          echo "notes result - $NOTES"
+          echo "readme result - $README"
+
