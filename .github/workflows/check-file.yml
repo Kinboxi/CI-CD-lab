@@ -1,0 +1,21 @@
+on:
+  workflow_call:
+    inputs:
+      path:
+        type: string
+        required: true
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHECK_PATH: ${{inputs.path}}
+    steps:
+      - name: get files
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - name: check 
+        run: test -f "$CHECK_PATH" && test -s "$CHECK_PATH"
+

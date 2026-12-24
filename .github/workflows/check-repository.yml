@@ -1,0 +1,13 @@
+on:
+  pull_request: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  notes:
+    uses: ./.github/workflows/check-file.yml
+    with:
+      path: notes.txt
+  readme:
+    uses: ./.github/workflows/check-file.yml
+    with:
+      path: README.md
