@@ -25,3 +25,10 @@ jobs:
           mkdir -p reports
           python -m unittest discover -s tests -v 2>&1 | tee reports/tests.log
           grep -q "Ran [1-9]" reports/tests.log
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: 
+          name: test-report
+          path: reports/
+          retention-days: 7
