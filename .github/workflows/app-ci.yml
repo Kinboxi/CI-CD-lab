@@ -28,7 +28,23 @@ jobs:
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
-        with: 
+        with:
+          retention-days: 7
           name: test-report
           path: reports/
-          retention-days: 7
+  verify_artifact:
+   runs-on: ubuntu-24.04
+   needs: [tests]
+   permissions: {}
+   defaults:
+     run:
+       shell: bash
+   timeout-minutes: 5
+   steps:
+    - uses: actions/download-artifact@v4
+      with: 
+        name: test-report
+        path: downloaded-report
+    - run: |
+        test -s downloaded-report/tests.log
+        grep -q "OK" downloaded-report/tests.log
