@@ -9,12 +9,11 @@ def greeting(name):
     cleaned = name.strip()
     if not cleaned:
         raise ValueError("name must not be empty")
-    return f"Hello, {cleaned}!"
+    return f"Bye`, {cleaned}!"
 
 
-         class Handler(BaseHTTPRequestHandler):
-    def d
-    o_GET(self):
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
         version = os.environ.get("APP_VERSION", "dev")
         if self.path == "/healthz":
             failed = os.environ.get("FAIL_HEALTH", "0") == "1"
