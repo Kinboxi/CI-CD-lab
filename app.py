@@ -12,8 +12,9 @@ def greeting(name):
     return f"Hello, {cleaned}!"
 
 
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
+         class Handler(BaseHTTPRequestHandler):
+    def d
+    o_GET(self):
         version = os.environ.get("APP_VERSION", "dev")
         if self.path == "/healthz":
             failed = os.environ.get("FAIL_HEALTH", "0") == "1"
