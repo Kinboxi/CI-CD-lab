@@ -8,4 +8,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=3s --timeout=2s --start-period=3s --retries=5 \
   CMD python -c "import urllib.request as request; \
   request.urlopen('http://127.0.0.1:8000/healthz', timeout=1)" || exit 1
-CMD ["python", "missing.py"]
+CMD ["python", "app.py"]
